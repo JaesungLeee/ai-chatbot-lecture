@@ -14,7 +14,11 @@ python -m venv .venv
 #mac : source .venv/bin/activate 
 pip install -r requirements.txt
 ```
-2. 서버 실행
+2. 환경변수 설정 (`.env.example`을 복사한 뒤 키 값 입력)
+```
+cp .env.example .env
+```
+3. 서버 실행
 ```
 uvicorn app.main:app --reload
 ```
