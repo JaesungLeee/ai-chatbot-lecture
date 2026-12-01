@@ -1,10 +1,11 @@
+# 전체 사용 라이브러리 (pip install -r requirements.txt)
 # webserver
 fastapi
 uvicorn[standard]
-sqlalchemy # ORM
-psycopg2-binary # PostgreSQL driver 
-python-jose[cryptography] # JWT encode/decode
-bcrypt # password hashing
+sqlalchemy # ORM(순수 쿼리를 직접 만들지 않고 사용 가능한 라이브러리)
+psycopg2-binary # PostgreSQL 연동 관련 driver 
+python-jose[cryptography] # 로그인 방식 JWT encode/decode
+bcrypt # JWT 암호화 관련 password hashing
 python-dotenv # load .env
 pydantic[email] # data validation
 
@@ -16,10 +17,10 @@ langchain-openai  # LangChain + OpenAI integration
 langchain-postgres # LangChain + PostgreSQL vector store
 langchain-text-splitters # LangChain chunking utility
 langchain-community # BM25Retriever 
-langchain_ollama
+langchain_ollama # sLLM과 연동을 위한 라이브러리
 rank-bm25 # BM25 algorithm (langchain-community BM25Retriever related)
 langgraph # LangGraph
-langgraph-checkpoint-postgres # LangGraph interrupt checkpoint save
+langgraph-checkpoint-postgres # LangGraph interrupt checkpoint save (작업하는 노드들의 상태 값<checkpoint>을 DB에 저장해 중지, 재시작을 담당하는 라이브러리)
 grandalf #graph text ui
 langfuse
 # Redis cache
