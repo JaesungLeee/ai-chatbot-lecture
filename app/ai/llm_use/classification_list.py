@@ -1,3 +1,4 @@
+# Tool Calling에 사용되는 구조화된 json 사용 권장
 TOOLS = [
     {
         "type": "function",

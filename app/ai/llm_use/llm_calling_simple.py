@@ -40,6 +40,8 @@ def classify_message(message: str) -> str:
     return tool_calls[0].function.name
 
 
+# 이런 형태의 Tool Calling 프롬프트는 응답 형태가 다 다를 수 있기 때문에 TOOLS사용 권장
+# @see classification_list.py
 
 # def classify_message(message: str) -> str:
 #     response = client.chat.completions.create(
