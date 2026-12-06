@@ -12,6 +12,7 @@ from app.ai.llm_use.llm_calling_langchain import generate_general_response
 
 # 의도 분류 후 QUERY/ACTION/GENERAL 파이프라인으로 라우팅 (chat.py의 get_api 분기에서도 재사용)
 def process_api_request(message: str, db: Session, member_id: int) -> str:
+    # 요청에 대한 2차 검증 (QUERY/ACTION/GENERAL)
     intent = classify_intent(message)
     print(f"[파이프라인] 의도 분류 결과: {intent}")
 
@@ -26,6 +27,7 @@ def process_api_request(message: str, db: Session, member_id: int) -> str:
         return generate_general_response(message)
 
 #  의도 분류 LLM. 셋 중 하나의 도구를 반드시 호출하도록 강제.
+# INTENT_LIST로 TOOLS처럼 활용
 _llm_classify = ChatOpenAI(
     model="gpt-4.1-mini",
     api_key=os.getenv("OPENAI_API_KEY"),

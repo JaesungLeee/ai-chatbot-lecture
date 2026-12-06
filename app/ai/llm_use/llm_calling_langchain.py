@@ -31,7 +31,7 @@ def generate_general_response(user_message: str) -> str:
 
 
 llm_classify = ChatOpenAI(
-    model="gpt-4.1-mini",
+    model="gpt-5",
     api_key=os.getenv("OPENAI_API_KEY"),
     temperature=0
 )

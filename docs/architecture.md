@@ -5,6 +5,8 @@
 - 프로젝트 구조: [`structure.md`](structure.md)
 - API 엔드포인트: [`endpoints.md`](endpoints.md)
 - DB 스키마: [`schema.md`](schema.md)
+- LLM 호출 · 질의 분류 · Tool Calling: [`llm-calling.md`](llm-calling.md)
+- Query(Text-to-SQL) 파이프라인: [`query-pipeline.md`](query-pipeline.md)
 
 ## 전체 도식
 
