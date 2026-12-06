@@ -4,7 +4,7 @@ from sqlalchemy.orm import relationship
 from pgvector.sqlalchemy import Vector
 from app.database import Base
 
-
+# Entity
 class Member(Base):
     __tablename__ = "members"
 
@@ -16,6 +16,7 @@ class Member(Base):
     del_yn = Column(String(1), nullable=False, default='N')
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
+    # 관계성 설정
     products = relationship("Product", back_populates="registrant")
     orders = relationship("Order", back_populates="member")
     chats = relationship("Chat", back_populates="member")
@@ -33,6 +34,7 @@ class Product(Base):
     del_yn = Column(String(1), nullable=False, default='N')
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
+    # 관계성 설정
     registrant = relationship("Member", back_populates="products")
     orders = relationship("Order", back_populates="product")
 
@@ -47,6 +49,7 @@ class Order(Base):
     del_yn = Column(String(1), nullable=False, default='N')
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
+    # 관계성 설정
     member = relationship("Member", back_populates="orders")
     product = relationship("Product", back_populates="orders")
 

@@ -2,6 +2,8 @@ from sqlalchemy.orm import Session
 
 from app import models
 
+# order router에 대한 구체 비즈니스 로직 분리
+
 def list_my_orders(db: Session, member_id: int):
     return db.query(models.Order).filter(models.Order.member_id == member_id).all()
 
