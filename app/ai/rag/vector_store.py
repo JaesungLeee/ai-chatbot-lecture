@@ -7,6 +7,7 @@ _DATABASE_URL = os.getenv("DATABASE_URL", "").replace(
     "postgresql://", "postgresql+psycopg://"
 )
 
+# 벡터화 임베딩 모델 선언
 embeddings = OpenAIEmbeddings(
     model="text-embedding-3-large",
     api_key=os.getenv("OPENAI_API_KEY"),

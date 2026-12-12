@@ -54,8 +54,8 @@ def create_chat(
             print(data)
             response_text = generate_response_langchain_sllm(body.message, data)
         elif classification == "get_policy":
-            context = search_policy(body.message)
-            response_text = generate_response_langchain(body.message, context)
+            context = search_policy(body.message) # 유사도 검색으로 얻어온 근거 컨텍스트
+            response_text = generate_response_langchain(body.message, context) # 근거 컨텍스트와 사용자 요청 메시지를 통해 LLM 응답 반환
             # # 최근대화고려 작업(Window Memory): 응답시 최근 5턴 대화 기록을 함께 전달
             # history = load_chat_history(current_member.id, db)
             # response_text = generate_response_langchain_memory(body.message, context, history)
