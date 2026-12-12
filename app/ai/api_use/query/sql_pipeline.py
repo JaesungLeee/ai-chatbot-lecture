@@ -14,7 +14,7 @@ def call_sql_pipeline(
     current_sql = ""
     last_error = ""
     retry_count = 0
-    # 검증(validation) 실패 또는 쿼리실행실패시 재시도(Self-Healing)
+    # 검증(validation) 실패 또는 쿼리실행실패시 재시도(Self-Healing) 최대 3회 -> 가독성을 위해 LangGraph 대체 가능
     for attempt in range(3):
         # 1.SQL 생성 또는 수정 
         if attempt == 0:
