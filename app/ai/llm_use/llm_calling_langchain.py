@@ -31,7 +31,7 @@ def generate_general_response(user_message: str) -> str:
 
 
 llm_classify = ChatOpenAI(
-    model="gpt-5",
+    model="gpt-4.1-mini",
     api_key=os.getenv("OPENAI_API_KEY"),
     temperature=0
 )
@@ -93,7 +93,11 @@ def generate_response_langchain_memory(user_message: str, data: str, history: li
     return response
 
 
+# LangChain 제공 클래스 (ChatOllama)
+# LangChain에서 공통 인터페이스를 제공함으로써 원하는 모델로 교체가 용이해짐
 
+# ChatOllama는 호출될 로컬 주소가 설정되어있음 (localhost:11434)
+# ollama 기반 llama 3.2 모델을 별도 서버로 구축하게 될 경우에는 그대로 사용할 수 없으며, 별도의 IP를 명시할 수 있도록 설정해줘야 함 
 llm_response_llama = ChatOllama(
     model="llama3.2:3b",
     temperature=0.3
